@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let booksId = [];
+        let booksName = [];
+        let bookStatus = [];
+
+        let n = +prompt("Có bao nhiêu cuốn sách cần kiểm tra tình trạng hôm nay?");
+
+        for (let i = 0; i < n; i++) {
+            let id = prompt("Nhập mã sách:");
+            let name = prompt("Nhập tên sách:");
+
+            let statusChoice = +prompt(
+                "Chọn tình trạng ban đầu: 1. Hỏng nhẹ  2. Hỏng nặng  3. Cần sửa gấp"
+            );
+
+            let status = "";
+            if (statusChoice === 1) status = "Hỏng nhẹ";
+            else if (statusChoice === 2) status = "Hỏng nặng";
+            else status = "Cần sửa gấp";
+
+            booksId.push(id);
+            booksName.push(name);
+            bookStatus.push(status);
+        }
+
+        console.log("Danh sách ban đầu:");
+        for (let i = 0; i < booksId.length; i++) {
+            console.log(`${i + 1}. ${booksId[i]} - ${booksName[i]} - ${bookStatus[i]}`);
+        }
+
+        let choice;
+        do {
+            choice = +prompt(
+                "Bạn muốn làm gì? 1. Sửa tình trạng sách  2. Loại bỏ sách  0. Kết thúc"
+            );
+
+            if (choice === 1) {
+                let editId = prompt("Nhập mã sách cần sửa:");
+                let flag = -1;
+
+                for (let i = 0; i < booksId.length; i++) {
+                    if (booksId[i] === editId) {
+                        flag = i;
+                        break;
+                    }
+                }
+
+                if (flag !== -1) {
+                    let newStatusChoice = +prompt(
+                        "Chọn tình trạng mới: 1. Hỏng nhẹ  2. Hỏng nặng  3. Cần sửa gấp  4. Đã sửa xong  5. Loại bỏ"
+                    );
+
+                    if (newStatusChoice === 1) bookStatus[flag] = "Hỏng nhẹ";
+                    else if (newStatusChoice === 2) bookStatus[flag] = "Hỏng nặng";
+                    else if (newStatusChoice === 3) bookStatus[flag] = "Cần sửa gấp";
+                    else if (newStatusChoice === 4) bookStatus[flag] = "Đã sửa xong";
+                    else if (newStatusChoice === 5) bookStatus[flag] = "Loại bỏ";
+                }
+            }
+
+            if (choice === 2) {
+                let deleteId = prompt("Nhập mã sách cần xóa:");
+                let pos = -1;
+
+                for (let i = 0; i < booksId.length; i++) {
+                    if (booksId[i] === deleteId) {
+                        pos = i;
+                        break;
+                    }
+                }
+
+                if (pos !== -1) {
+                    booksId.splice(pos, 1);
+                    booksName.splice(pos, 1);
+                    bookStatus.splice(pos, 1);
+                }
+            }
+
+            console.log("Danh sách hiện tại:");
+            for (let i = 0; i < booksId.length; i++) {
+                console.log(`${i + 1}. ${booksId[i]} - ${booksName[i]} - ${bookStatus[i]}`);
+            }
+
+        } while (choice !== 0);
+
+        let repairedCount = 0;
+        let removedCount = 0;
+
+        for (let i = 0; i < bookStatus.length; i++) {
+            if (bookStatus[i] === "Đã sửa xong") repairedCount++;
+            if (bookStatus[i] === "Loại bỏ") removedCount++;
+        }
+
+        console.log(`Tổng số sách còn lại: ${booksId.length}`);
+        console.log(`Số sách đã sửa xong: ${repairedCount}`);
+        console.log(`Số sách loại bỏ: ${removedCount}`);
+
+        console.log("Danh sách sách còn lại:");
+        for (let i = 0; i < booksId.length; i++) {
+            console.log(`${i + 1}. ${booksId[i]} - ${booksName[i]} - ${bookStatus[i]}`);
+        }
+
+    </script>
+</body>
+
+</html>
